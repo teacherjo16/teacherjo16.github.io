@@ -1,0 +1,100 @@
+<!DOCTYPE html> 
+<html> 
+	<head> 
+		<title> De_Code[0]; Minute Cryptic </title>
+	</head>
+
+	<body>
+		<div> 
+			<h1> We hope you had fun at De_Code[0]; Minute Cryptic Challenge </h1>
+		</div>
+
+		<script>
+			alert("Welcome to De_Code[0]; Minute Cryptic Challenge")
+			var puzzle = "a spool backtracks repeatedly"
+			var answer = "loops"
+			answer = answer.toLowerCase()
+			var characterClue0 = "T with index 2"
+			var characterClue1 = "A with index 5"
+			var characterClue2 = "I with index 8"
+			let answerlength = answer.length;
+			alert("The minute cryptic puzzle is " + '"' + puzzle + ' "')
+			alert("The answer has " + answerlength+ " character(s)")
+			var tries = prompt("How many tries? Enter your answer in numerical format")
+			//add if statement to check if number entered was numerical or not
+			tries = Number(tries)
+			do {
+		        if (tries === null) {
+		            alert("Invalid input. Please enter a valid number (e.g., 5 or 5.5).");
+		         	var tries = prompt("How many tries? Enter your answer in numerical format")
+		         	tries = Number(tries)
+		        }
+		 
+		        if (Number.isFinite(Number(tries))) {
+		            alert("Input accepted. You have " + tries + " tr(ies)")
+		            break;
+		        } else {
+		            alert("Invalid input. Please enter a valid number (e.g., 5 or 5.5).");
+		            var tries = prompt("How many tries? Enter your answer in numerical format")
+		         	tries = Number(tries)
+		        }
+		    } while (true);
+			
+			
+			for (let i=0; i<tries; i++){
+				let round = i+1
+				var guess = prompt("enter your answer for round " + round)
+				guess = guess.toLowerCase()
+			 	if (guess.length == answer.length){
+			 		
+			 		if (guess == answer){
+			 			alert("You are correct. The answer is '" + answer + "'")
+			 			alert("You have successfully solved the puzzle.")
+			 			alert("The character clue is: ")
+			 			alert(characterClue0 + "\n" + characterClue1 + "\n" + characterClue2)
+			 			break;
+			 		}else{
+			 			//start comparing
+			 			alert("Your answer is incorect")
+			 			if (i==tries-1){
+			 				alert("You have no more tries left. The correct answer is " + answer)
+			 			}else{
+			 				let left = tries-round
+			 				alert("You have " + left + " tr(ies) left. Try again")
+			 				for (let j=0; j<answerlength; j = j+1){
+			 					if (guess[j] == answer[j]){
+			 						let space = j+1
+			 						alert ("The " + guess[j] + 
+			 						" character in space " + space +" is correct")
+			 					}
+			 				}
+			 				alert("The puzzle is '" + puzzle + "'")
+			 				
+			 				//if correct, alert("the n character in the x space is correct")
+			 				//program can be improved for proper grammar - 1st, 2nd, 3rd space 
+			 					
+
+				 		}}}
+			 	else{
+			 		if (i==tries-1){
+			 			alert("guess is incorrect. The number of characters in your answer is incorrect. You have no more tries left. The correct answer is " + answer)
+			 		}else{
+			 			let left = tries-round
+			 			alert("guess is incorrect. The number of characters in your answer is incorrect. The answer has " + answerlength +" characters. You have " + left + " tr(ies) left. Try again")
+			 			for (let j=0; j<answerlength; j = j+1){
+			 					if (guess[j] == answer[j]){
+			 						let space = j+1
+			 						alert ("The " + guess[j] + 
+			 						" character in space " + space +" is correct")
+			 					}
+			 				}
+			 			alert("The puzzle is '" + puzzle + "'")
+			 		}
+			 		
+			 	}
+			}
+
+		</script>
+	</body>
+	
+</html>
